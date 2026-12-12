@@ -1,28 +1,57 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>APK Maker</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/blockly@12/blockly.min.js"></script>
 <script type="importmap">{"imports":{"@material/web/":"https://esm.run/@material/web/"}}</script>
 <style>
-  body{font-family:Roboto,sans-serif;background:#fef7ff;color:#1d1b20;margin:16px}
-  main{display:flex;gap:16px;flex-wrap:wrap}
-  .card{background:#f3edf7;border-radius:24px;padding:16px}
-  #blocks{width:480px;max-width:100%;height:420px}
-  #phone{width:260px;min-height:420px;display:flex;flex-direction:column;gap:12px}
-  textarea{width:100%;height:300px;font-family:monospace}
+  :root{--seed:#6750a4;
+    --md-sys-color-primary:var(--seed);
+    --md-sys-color-surface:color-mix(in srgb,var(--seed) 4%,white);
+    --container:color-mix(in srgb,var(--seed) 10%,white);
+    --tonal:color-mix(in srgb,var(--seed) 22%,white)}
+  body{margin:0;font-family:Roboto,sans-serif;background:var(--md-sys-color-surface);color:#1d1b20}
+  header{padding:20px 32px;font-size:28px;background:var(--container)}
+  .wrap{max-width:1200px;margin:auto;padding:24px;display:grid;gap:24px}
+  main{display:flex;gap:24px;flex-wrap:wrap}
+  .card{background:var(--container);border-radius:28px;padding:20px}
+  h2{margin:0 0 12px;font-size:18px;font-weight:500}
+  .editor{flex:1;min-width:min(560px,100%);box-sizing:border-box}
+  #blocks{height:520px;border-radius:16px;overflow:hidden}
+  .blocklyMainBackground{stroke:none;fill:white}
+  .blocklyFlyoutBackground{fill:var(--tonal);fill-opacity:1}
+  #phone{width:260px;height:500px;overflow:auto;padding:24px 16px;background:white;
+    border:10px solid #1d1b20;border-radius:40px;display:flex;flex-direction:column;gap:12px}
+  #phone > *{flex-shrink:0}
+  #phone:empty::after{content:"Drag blocks into the white area to see your app here";margin:auto;text-align:center;color:#79747e}
+  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  label{display:flex;gap:8px;align-items:center}
+  input[type=color]{width:48px;height:48px;border:0;padding:0;background:none;cursor:pointer}
+  summary{cursor:pointer;font-weight:500}
+  textarea{width:100%;height:320px;margin-top:12px;box-sizing:border-box;border:0;border-radius:16px;padding:16px;font-family:monospace}
 </style>
-<h1>APK Maker</h1>
-<main>
-  <div class="card"><div id="blocks"></div></div>
-  <div class="card" id="phone"></div>
-</main>
-<p>Theme color <input type="color" id="color" value="#6750a4">
-   <label><input type="checkbox" id="dynamic" checked> Material You wallpaper colors</label>
-   <label><input type="checkbox" id="manual"> I'll write the code myself</label></p>
-<textarea id="code" spellcheck="false" readonly></textarea>
-<p><input id="repo" placeholder="username/apk-maker">
-   <input id="token" type="password" placeholder="GitHub token">
-   <md-filled-button id="build">Build APK</md-filled-button></p>
-<p id="status"></p>
+<header>APK Maker</header>
+<div class="wrap">
+  <main>
+    <section class="card editor"><h2>Blocks</h2><div id="blocks"></div></section>
+    <section class="card"><h2>Preview</h2><div id="phone"></div></section>
+  </main>
+  <section class="card row">
+    <label>Theme color <input type="color" id="color" value="#6750a4"></label>
+    <label><md-checkbox id="dynamic" checked></md-checkbox> Material You wallpaper colors</label>
+    <label><md-checkbox id="manual"></md-checkbox> I'll write the code myself</label>
+  </section>
+  <details class="card"><summary>Kotlin code</summary><textarea id="code" spellcheck="false" readonly></textarea></details>
+  <section class="card row">
+    <md-outlined-text-field id="repo" label="username/apk-maker"></md-outlined-text-field>
+    <md-outlined-text-field id="token" type="password" label="GitHub token"></md-outlined-text-field>
+    <md-filled-button id="build">Build APK</md-filled-button>
+    <span id="status"></span>
+  </section>
+</div>
+<script type="module">
+  import '@material/web/checkbox/checkbox.js';
+  document.getElementById('color').addEventListener('input', e =>
+    document.documentElement.style.setProperty('--seed', e.target.value));
+</script>
 <script type="module" src="app.js"></script>
