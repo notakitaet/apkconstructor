@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APK Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/blockly@12/blockly.min.js"></script>
+<script type="importmap">{"imports":{"@material/web/":"https://esm.run/@material/web/"}}</script>
+<style>
+  body{font-family:Roboto,sans-serif;background:#fef7ff;color:#1d1b20;margin:16px}
+  main{display:flex;gap:16px;flex-wrap:wrap}
+  .card{background:#f3edf7;border-radius:24px;padding:16px}
+  #blocks{width:480px;max-width:100%;height:420px}
+  #phone{width:260px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+  textarea{width:100%;height:300px;font-family:monospace}
+</style>
+<h1>APK Maker</h1>
+<main>
+  <div class="card"><div id="blocks"></div></div>
+  <div class="card" id="phone"></div>
+</main>
+<p>Theme color <input type="color" id="color" value="#6750a4">
+   <label><input type="checkbox" id="dynamic" checked> Material You wallpaper colors</label>
+   <label><input type="checkbox" id="manual"> I'll write the code myself</label></p>
+<textarea id="code" spellcheck="false" readonly></textarea>
+<p><input id="repo" placeholder="username/apk-maker">
+   <input id="token" type="password" placeholder="GitHub token">
+   <md-filled-button id="build">Build APK</md-filled-button></p>
+<p id="status"></p>
+<script type="module" src="app.js"></script>
