@@ -11,7 +11,7 @@ Blockly.defineBlocksWithJsonArray([
   block('m_button', 'Button %1 shows message %2', [field('A', 'Tap me'), field('B', 'Hi')]),
   block('m_input', 'Input box %1', [field('A', 'Your name')])
 ]);
-const ws = Blockly.inject('blocks', {toolbox: {kind: 'flyoutToolbox',
+const ws = Blockly.inject('blocks', {renderer: 'zelos', toolbox: {kind: 'flyoutToolbox',
   contents: ['m_text', 'm_button', 'm_input'].map(type => ({kind: 'block', type}))}});
 
 const str = s => JSON.stringify(s).replace(/\$/g, '\\$'); // safe Kotlin string
