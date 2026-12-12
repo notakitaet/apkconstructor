@@ -1,2 +1,2 @@
 # apkconstructor
-Make
+Make da apk with ApkConstructor!
